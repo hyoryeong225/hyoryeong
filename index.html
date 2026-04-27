@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알록달록 학교 도서관</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>📚 알록달록 꿈꾸는 도서관 ✨</h1>
+        </div>
+        <nav>
+            <button class="nav-btn active" data-target="home">🏠 홈</button>
+            <button class="nav-btn" data-target="story">📖 스토리</button>
+            <button class="nav-btn" data-target="chatbot">🤖 챗봇</button>
+            <button class="nav-btn" data-target="game">🎮 게임</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <h2>도서관에 온 것을 환영해! 👋</h2>
+            <div class="welcome-banner">
+                <p>위의 귀여운 버튼들을 눌러서 재미있는 이야기와 게임을 만나보자!</p>
+                <div class="mascot-placeholder">🦉</div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story" class="page-section hidden">
+            <h2>📖 재미있는 이야기 세상</h2>
+            <div class="story-container">
+                <div class="story-card" onclick="showStory('kongji')">
+                    <div class="story-icon">🏺</div>
+                    <h3>콩쥐팥쥐</h3>
+                    <p>마음씨 착한 콩쥐의 이야기</p>
+                </div>
+                <div class="story-card" onclick="showStory('prince')">
+                    <div class="story-icon">👑</div>
+                    <h3>어린왕자</h3>
+                    <p>별에서 온 특별한 친구</p>
+                </div>
+            </div>
+            
+            <div id="story-content" class="story-detail hidden">
+                <button class="back-btn" onclick="hideStory()">🔙 뒤로가기</button>
+                <h3 id="story-title"></h3>
+                <div id="story-text" class="story-text"></div>
+            </div>
+        </section>
+
+        <!-- Chatbot Section -->
+        <section id="chatbot" class="page-section hidden">
+            <h2>🤖 도서관 척척박사 챗봇</h2>
+            <p>콩쥐팥쥐나 어린왕자에 대해 궁금한 걸 물어봐!</p>
+            <div class="chat-container">
+                <div class="chat-box" id="chat-box">
+                    <div class="message bot">
+                        안녕! 나는 도서관 챗봇이야. '콩쥐팥쥐'나 '어린왕자'에 대해 무엇이든 물어봐! 
+                        <br><br>💡 추천 질문: "콩쥐는 누구야?", "어린왕자는 어디서 왔어?", "팥쥐는 착해?"
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="여기에 질문을 적어봐! (예: 콩쥐는 누구야?)" onkeypress="handleChatEnter(event)">
+                    <button onclick="sendMessage()">보내기 🚀</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="game" class="page-section hidden">
+            <h2>🎮 이야기 미니게임 천국</h2>
+            
+            <!-- Step 1: 동화 선택 -->
+            <div id="game-step-1" class="game-selection">
+                <p style="font-size: 1.5rem; width: 100%; text-align: center;">어떤 동화의 게임을 해볼까?</p>
+                <button class="game-btn" onclick="selectGameStory('kongji')">콩쥐팥쥐 🏺</button>
+                <button class="game-btn" onclick="selectGameStory('prince')">어린왕자 👑</button>
+            </div>
+
+            <!-- Step 2: 게임 종류 선택 -->
+            <div id="game-step-2" class="game-selection hidden" style="flex-direction: column; align-items: center;">
+                <button class="back-btn" onclick="backToGameStep1()" style="align-self: flex-start;">🔙 뒤로가기</button>
+                <h3 id="selected-story-title" style="font-size: 1.8rem; margin-bottom: 20px;"></h3>
+                <div style="display: flex; gap: 20px;">
+                    <button id="btn-minigame" class="game-btn" onclick="startMiniGame()">미니게임 시작!</button>
+                    <button id="btn-kdcgame" class="game-btn" style="background-color:#FFB7B2;" onclick="startKDCGame()">KDC 도서 분류 게임 📚</button>
+                </div>
+            </div>
+
+            <!-- Game: 콩쥐 독 막기 -->
+            <div id="game-kongji" class="game-container hidden">
+                <h3>🏺 밑 빠진 독을 막아라!</h3>
+                <p>두꺼비를 독 구멍으로 드래그해서 막고, '물 붓기' 버튼을 연타해!</p>
+                <div class="kongji-area">
+                    <div class="jar-container">
+                        <div class="jar">
+                            <div class="water-level" id="water-level"></div>
+                            <div class="hole" id="jar-hole"></div>
+                        </div>
+                        <div class="water-drops" id="water-drops">💧💧💧</div>
+                    </div>
+                    <div class="toad" id="toad" draggable="true">🐸</div>
+                    <button class="action-btn" id="pour-btn" onclick="pourWater()" disabled>💦 물 붓기!</button>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="water-progress"></div>
+                </div>
+                <p style="font-size: 1.5rem;">남은 시간: <span id="kongji-timer">10</span>초</p>
+                <div id="kongji-result" class="game-result"></div>
+                <button class="end-btn" onclick="endGame()">게임 끝내기 🛑</button>
+            </div>
+
+            <!-- Game: 어린왕자 점프 -->
+            <div id="game-prince" class="game-container hidden">
+                <h3>👑 행성 퐁당 점프!</h3>
+                <p>키보드 좌우 방향키(⬅️ ➡️)를 눌러 떨어지지 않게 올라가봐!</p>
+                <p style="color:#FF6B6B; font-size:0.9rem;">(모바일: 화면 왼쪽/오른쪽 터치!)</p>
+                <canvas id="jump-canvas" width="400" height="500"></canvas>
+                <p style="font-size: 1.5rem;">점수: <span id="jump-score">0</span></p>
+                <div id="prince-result" class="game-result"></div>
+                <button class="end-btn" onclick="endGame()">게임 끝내기 🛑</button>
+            </div>
+
+            <!-- Game: KDC 매칭 -->
+            <div id="game-kdc" class="game-container hidden">
+                <h3>📚 알맞은 책장 찾기</h3>
+                <p>키워드를 알맞은 KDC(한국십진분류법) 번호 구역으로 드래그 해봐!</p>
+                <div class="kdc-area">
+                    <div class="kdc-keywords" id="kdc-keywords"></div>
+                    <div class="kdc-dropzones" id="kdc-dropzones"></div>
+                </div>
+                <div id="kdc-result" class="game-result"></div>
+                <button class="end-btn" onclick="endGame()">게임 끝내기 🛑</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
